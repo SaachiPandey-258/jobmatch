@@ -11,7 +11,8 @@
     "embed": "tsx scripts/ingest/embed.ts",
     "eval:jobs": "tsx scripts/eval/export-jobs.ts",
     "eval:queries": "tsx scripts/eval/export-candidates.ts",
-    "eval:retrieval": "tsx scripts/eval/retrieval.ts"
+    "eval:retrieval": "tsx scripts/eval/retrieval.ts",
+    "eval:fit": "tsx scripts/eval/fit.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
