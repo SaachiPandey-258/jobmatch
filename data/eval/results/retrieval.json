@@ -1,0 +1,200 @@
+[
+  {
+    "query": "cybersecurity internships india",
+    "relevant": 1,
+    "keyword": {
+      "p5": 0,
+      "r10": 0,
+      "mrr": 0,
+      "unjudged": 0
+    },
+    "semantic": {
+      "p5": 0,
+      "r10": 1,
+      "mrr": 0.1,
+      "unjudged": 0
+    },
+    "hybrid": {
+      "p5": 0,
+      "r10": 0,
+      "mrr": 0,
+      "unjudged": 0
+    }
+  },
+  {
+    "query": "software engineering intern",
+    "relevant": 7,
+    "keyword": {
+      "p5": 0.6,
+      "r10": 0.8571428571428571,
+      "mrr": 1,
+      "unjudged": 0
+    },
+    "semantic": {
+      "p5": 0,
+      "r10": 0.14285714285714285,
+      "mrr": 0.1,
+      "unjudged": 0
+    },
+    "hybrid": {
+      "p5": 0.4,
+      "r10": 0.42857142857142855,
+      "mrr": 0.3333333333333333,
+      "unjudged": 0
+    }
+  },
+  {
+    "query": "data engineer",
+    "relevant": 11,
+    "keyword": {
+      "p5": 0.6,
+      "r10": 0.5454545454545454,
+      "mrr": 1,
+      "unjudged": 0
+    },
+    "semantic": {
+      "p5": 0.6,
+      "r10": 0.5454545454545454,
+      "mrr": 1,
+      "unjudged": 0
+    },
+    "hybrid": {
+      "p5": 0.8,
+      "r10": 0.6363636363636364,
+      "mrr": 0.5,
+      "unjudged": 0
+    }
+  },
+  {
+    "query": "machine learning internship",
+    "relevant": 1,
+    "keyword": {
+      "p5": 0,
+      "r10": 0,
+      "mrr": 0,
+      "unjudged": 0
+    },
+    "semantic": {
+      "p5": 0.2,
+      "r10": 1,
+      "mrr": 0.25,
+      "unjudged": 0
+    },
+    "hybrid": {
+      "p5": 0,
+      "r10": 1,
+      "mrr": 0.125,
+      "unjudged": 0
+    }
+  },
+  {
+    "query": "python backend developer",
+    "relevant": 11,
+    "keyword": {
+      "p5": 0.6,
+      "r10": 0.45454545454545453,
+      "mrr": 1,
+      "unjudged": 0
+    },
+    "semantic": {
+      "p5": 0.8,
+      "r10": 0.6363636363636364,
+      "mrr": 1,
+      "unjudged": 0
+    },
+    "hybrid": {
+      "p5": 0.4,
+      "r10": 0.5454545454545454,
+      "mrr": 1,
+      "unjudged": 0
+    }
+  },
+  {
+    "query": "data analyst",
+    "relevant": 14,
+    "keyword": {
+      "p5": 1,
+      "r10": 0.5714285714285714,
+      "mrr": 1,
+      "unjudged": 0
+    },
+    "semantic": {
+      "p5": 0.8,
+      "r10": 0.5,
+      "mrr": 1,
+      "unjudged": 0
+    },
+    "hybrid": {
+      "p5": 0.8,
+      "r10": 0.6428571428571429,
+      "mrr": 1,
+      "unjudged": 0
+    }
+  },
+  {
+    "query": "something with data pipelines",
+    "relevant": 10,
+    "keyword": {
+      "p5": 0.6,
+      "r10": 0.5,
+      "mrr": 1,
+      "unjudged": 0
+    },
+    "semantic": {
+      "p5": 0.8,
+      "r10": 0.5,
+      "mrr": 1,
+      "unjudged": 0
+    },
+    "hybrid": {
+      "p5": 0.6,
+      "r10": 0.7,
+      "mrr": 0.3333333333333333,
+      "unjudged": 0
+    }
+  },
+  {
+    "query": "fintech analytics",
+    "relevant": 8,
+    "keyword": {
+      "p5": 0.6,
+      "r10": 0.375,
+      "mrr": 1,
+      "unjudged": 0
+    },
+    "semantic": {
+      "p5": 0.8,
+      "r10": 0.875,
+      "mrr": 1,
+      "unjudged": 0
+    },
+    "hybrid": {
+      "p5": 0.6,
+      "r10": 0.75,
+      "mrr": 1,
+      "unjudged": 0
+    }
+  },
+  {
+    "query": "security automation",
+    "relevant": 9,
+    "keyword": {
+      "p5": 1,
+      "r10": 0.6666666666666666,
+      "mrr": 1,
+      "unjudged": 0
+    },
+    "semantic": {
+      "p5": 1,
+      "r10": 0.7777777777777778,
+      "mrr": 1,
+      "unjudged": 0
+    },
+    "hybrid": {
+      "p5": 0.8,
+      "r10": 0.8888888888888888,
+      "mrr": 1,
+      "unjudged": 0
+    }
+  }
+]

@@ -1,0 +1,41 @@
+job_id,title,company,type,location,link,,,,my_label
+6c36a2f4-af8f-4045-ade7-e7c641faa358,Intern - Talent Acquisition - Remote (Malayalam/ Tamil/ Kannada/ Telugu - fluent),Paytm,internship,"Bengaluru, Karnataka",http://localhost:3000/jobs/6c36a2f4-af8f-4045-ade7-e7c641faa358,,,,partial
+32e2d38d-a9b1-4660-8802-767d19df5232,Intern - Talent Acquisition,Paytm,internship,"Gurugram, Haryana / Noida, Uttar Pradesh",http://localhost:3000/jobs/32e2d38d-a9b1-4660-8802-767d19df5232,,,,partial
+881d2558-c819-4547-a11f-52c770bcc50d,Talent Acquisition Intern- Product  hiring,Paytm,internship,"Noida, Uttar Pradesh",http://localhost:3000/jobs/881d2558-c819-4547-a11f-52c770bcc50d,,,,partial
+f443fbf1-d39f-40c1-abbd-d163d264b124,Talent Acquisition Intern - Noida,Paytm,internship,"Noida, Uttar Pradesh",http://localhost:3000/jobs/f443fbf1-d39f-40c1-abbd-d163d264b124,,,,partial
+97b88b61-4730-425c-96af-e2d9a41baab5,Intern - People Partner,Zeta,internship,Bangalore - DD,http://localhost:3000/jobs/97b88b61-4730-425c-96af-e2d9a41baab5,,,,partial
+c1665e82-2474-42f6-9d74-a34ce8e7784a,Talent Acquisition Intern - Bangalore,Paytm,internship,"Bangalore, Karnataka",http://localhost:3000/jobs/c1665e82-2474-42f6-9d74-a34ce8e7784a,,,,partial
+0ba2aff3-65c8-46e8-bcc4-e3d8b3ba3527,Talent Acquisition Intern - IT Recruitment,Paytm,internship,"Noida, Uttar Pradesh",http://localhost:3000/jobs/0ba2aff3-65c8-46e8-bcc4-e3d8b3ba3527,,,,weak
+8cd0a3a6-28fb-4e0f-9db5-409026088bf5,Intern - Business Growth(Broking) - Paytm Money,Paytm,internship,"Mumbai, Maharashtra / Bangalore, Karnataka",http://localhost:3000/jobs/8cd0a3a6-28fb-4e0f-9db5-409026088bf5,,,,weak
+a5affd71-ff02-474f-bd92-807faa440949,Zonal Collection Manager,Paytm,full_time,"Mumbai, Maharashtra",http://localhost:3000/jobs/a5affd71-ff02-474f-bd92-807faa440949,,,,weak
+7ffb735f-4934-4bda-89bb-3c640c024163,Growth Management- Lending | Experience : 3- 6 Years,Paytm,full_time,"Noida, Uttar Pradesh",http://localhost:3000/jobs/7ffb735f-4934-4bda-89bb-3c640c024163,,,,weak
+7e1d6c2f-7e28-4a65-908f-59610bc9b62a,Campaign Manager - RU,Paytm,full_time,"Noida, Uttar Pradesh",http://localhost:3000/jobs/7e1d6c2f-7e28-4a65-908f-59610bc9b62a,,,,weak
+8270bdca-0510-4f13-924a-f0ba65c1a01b,KAM- Manager - Paytm Ads,Paytm,full_time,"Pune, Maharashtra",http://localhost:3000/jobs/8270bdca-0510-4f13-924a-f0ba65c1a01b,,,,weak
+b58e0193-068a-45a0-8849-ce9641ebb307,Lead-Affiliate Marketing,Paytm,full_time,"Mumbai, Maharashtra / Bangalore, Karnataka",http://localhost:3000/jobs/b58e0193-068a-45a0-8849-ce9641ebb307,,,,weak
+f2eb2be6-7308-4e46-b654-185fd9ca5073,Growth Affiliates-Paytm Money,Paytm,full_time,"Noida, Uttar Pradesh / Bangalore, Karnataka",http://localhost:3000/jobs/f2eb2be6-7308-4e46-b654-185fd9ca5073,,,,weak
+28f93c61-411d-4f81-b27c-8d311abddde3,Process Trainer - TL - Lending,Paytm,full_time,"Kochi, Kerala",http://localhost:3000/jobs/28f93c61-411d-4f81-b27c-8d311abddde3,,,,weak
+7a4218f9-28ab-4488-ae2e-f815624d4cdf,"Client Representative, BFSI",Sarvam,full_time,Mumbai,http://localhost:3000/jobs/7a4218f9-28ab-4488-ae2e-f815624d4cdf,,,,weak
+aa3d07c1-178f-4fa1-ae37-d1f420c7f265,Zonal Collection Manager- Bangalore - lending Collections,Paytm,full_time,"Bangalore, Karnataka",http://localhost:3000/jobs/aa3d07c1-178f-4fa1-ae37-d1f420c7f265,,,,weak
+ae939043-52ba-4c5a-8320-7a853d480293,Product Management - Lending Product (CIR) | Experience : 5 -12 yrs,Paytm,full_time,"Noida, Uttar Pradesh",http://localhost:3000/jobs/ae939043-52ba-4c5a-8320-7a853d480293,,,,good
+9911f234-d111-41fd-ad78-76291552cf0c,"Software Development Engineer 3, Data Infrastructure",Sarvam,full_time,Bengaluru,http://localhost:3000/jobs/9911f234-d111-41fd-ad78-76291552cf0c,,,,strong
+e1a538d2-9d07-4c3b-b2db-b49845830d77,Revenue Manager,Paytm,full_time,"Gurugram, Haryana",http://localhost:3000/jobs/e1a538d2-9d07-4c3b-b2db-b49845830d77,,,,weak
+d0b9245e-2d99-4175-b35e-d60d64e6abcb,Engagement Principal,Sarvam,full_time,Delhi,http://localhost:3000/jobs/d0b9245e-2d99-4175-b35e-d60d64e6abcb,,,,weak
+f9f90a07-e0a3-4ce1-b92b-d76ccb0522c9,influencer marketing,CRED,full_time,bengaluru,http://localhost:3000/jobs/f9f90a07-e0a3-4ce1-b92b-d76ccb0522c9,,,,weak
+5b80ba5c-48b8-426c-83fd-e69cf8bea62b,PPSL - Growth Management – Acquisition & Retention (Offline Payments),Paytm,full_time,"Noida, Uttar Pradesh",http://localhost:3000/jobs/5b80ba5c-48b8-426c-83fd-e69cf8bea62b,,,,weak
+dedb4d8b-3f9d-4e7b-88ef-c32a5973d5cf,Partner Enablement Lead,Sarvam,full_time,Bengaluru,http://localhost:3000/jobs/dedb4d8b-3f9d-4e7b-88ef-c32a5973d5cf,,,,weak
+e9a0eeb3-be39-40f8-911b-760a23b8d2b5,CRED store- growth and traffic,CRED,full_time,bengaluru,http://localhost:3000/jobs/e9a0eeb3-be39-40f8-911b-760a23b8d2b5,,,,weak
+97658d5c-0624-4520-8422-484e08c8a43e,Legal Contracts,Paytm,full_time,"Noida, Uttar Pradesh",http://localhost:3000/jobs/97658d5c-0624-4520-8422-484e08c8a43e,,,,weak
+baed8706-1c2a-465d-8346-39c9a0bbb032,Content - Telco (Business Development),Paytm,full_time,"Noida, Uttar Pradesh",http://localhost:3000/jobs/baed8706-1c2a-465d-8346-39c9a0bbb032,,,,weak
+0b426d56-3c98-468a-bc07-1dc9218eadfb,Associate - User Growth (Field Marketing),Paytm,full_time,"Noida, Uttar Pradesh / Bangalore, Karnataka / Pune, Maharashtra / Chennai, Tamil Nadu / Hyderabad, Telangana / Ahmedabad, Gujarat / Jaipur, Rajasthan / Delhi-NCR / Thane,Maharashtra / Mumbai, Maharashtra / Kolkata, West Bengal / Kavali, Andhra Pradesh / Chittoor, Andhra Pradesh / Surat, Gujarat / Kurnool, Andhra Pradesh",http://localhost:3000/jobs/0b426d56-3c98-468a-bc07-1dc9218eadfb,,,,weak
+365e6993-fd42-4bdf-b644-dad3fed9cc6e,Senior Product Marketing Manager,Razorpay,full_time,Bengaluru,http://localhost:3000/jobs/365e6993-fd42-4bdf-b644-dad3fed9cc6e,,,,weak
+043ae707-9fe5-4d46-acb7-862ef518a858,Manager - Branding,Meesho,full_time,"Bangalore, Karnataka",http://localhost:3000/jobs/043ae707-9fe5-4d46-acb7-862ef518a858,,,,weak
+d9d55f3c-db5a-477b-a65d-fbe45827d9a3,Cluster Head - Security & Investigation,Meesho,full_time,"Hyderabad, Telangana",http://localhost:3000/jobs/d9d55f3c-db5a-477b-a65d-fbe45827d9a3,,,,weak
+c6825d1a-18d3-4e4a-97cf-4c6881c3dc5a,Product Manager II,Razorpay,full_time,Bengaluru,http://localhost:3000/jobs/c6825d1a-18d3-4e4a-97cf-4c6881c3dc5a,,,,good
+d5788660-1d2b-4c96-96f8-7b6cb2c00dce,Talent Acquisition Intern,Paytm,internship,"Gurugram, Haryana",http://localhost:3000/jobs/d5788660-1d2b-4c96-96f8-7b6cb2c00dce,,,,partial
+27d632a0-88e1-420e-9357-4ebc957076b4,HR Business Partner - Noida,Paytm,full_time,"Noida, Uttar Pradesh",http://localhost:3000/jobs/27d632a0-88e1-420e-9357-4ebc957076b4,,,,partial
+e2dd0a58-b2b8-4590-a53f-14b04e4d0850,Associate Director - Business Finance,Meesho,full_time,"Bangalore, Karnataka",http://localhost:3000/jobs/e2dd0a58-b2b8-4590-a53f-14b04e4d0850,,,,weak
+ffc4a653-0ffd-4f64-a9fd-592e4e16fc69,"Software Development Engineer 2, API Platform",Sarvam,full_time,Bengaluru,http://localhost:3000/jobs/ffc4a653-0ffd-4f64-a9fd-592e4e16fc69,,,,strong
+12a0d6a3-4220-40f2-80bf-1b4ba0fb2ec9,"Software Development Engineer 2, Model API Platform",Sarvam,full_time,Bengaluru,http://localhost:3000/jobs/12a0d6a3-4220-40f2-80bf-1b4ba0fb2ec9,,,,strong
+1f6bdafa-79b1-4217-b40c-bb88c1c77ad8,Assistant Program Manager – Fulfilment & Experience (Strategic Initiatives) ( Kirana Club),Meesho,full_time,"Bangalore, Karnataka",http://localhost:3000/jobs/1f6bdafa-79b1-4217-b40c-bb88c1c77ad8,,,,good
+a8ad1ca2-4e4f-4dca-8b6b-9b0a6597f4d5,"Sales Specialist, Samvaad Self-Serve",Sarvam,full_time,Bengaluru,http://localhost:3000/jobs/a8ad1ca2-4e4f-4dca-8b6b-9b0a6597f4d5,,,,weak
+76f67d86-9d34-45d4-86b5-563bfdb4f486,Head (Senior Manager) - Industrial Relations,Meesho,full_time,"Bangalore, Karnataka",http://localhost:3000/jobs/76f67d86-9d34-45d4-86b5-563bfdb4f486,,,,weak
