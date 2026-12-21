@@ -12,7 +12,8 @@
     "eval:jobs": "tsx scripts/eval/export-jobs.ts",
     "eval:queries": "tsx scripts/eval/export-candidates.ts",
     "eval:retrieval": "tsx scripts/eval/retrieval.ts",
-    "eval:fit": "tsx scripts/eval/fit.ts"
+    "eval:fit": "tsx scripts/eval/fit.ts",
+    "skills": "tsx scripts/analysis/extract-skills.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
