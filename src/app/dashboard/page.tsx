@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import RoleSuggestions from '@/components/RoleSuggestions'
+import { Link } from 'lucide-react'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -26,6 +27,7 @@ export default async function DashboardPage() {
             <a href="/onboarding" className="ml-3 text-sm underline">Edit profile</a>
       <RoleSuggestions />
             <a href="/jobs" className="ml-3 text-sm underline">Browse jobs</a>
+        <Link href="/tailor" className="underline">Tailor my resume</Link>
     </main>
   )
 }
