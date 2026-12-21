@@ -33,6 +33,23 @@ export const parsedResumeSchema = z.object({
   certifications: z.array(z.string()),
 })
 
+
+
+export const roleSuggestionsSchema = z.object({
+  roles: z
+    .array(
+      z.object({
+        title: z.string(),
+        match: z.enum(['strong', 'good', 'stretch']),
+        reason: z.string(),
+        missing_skills: z.array(z.string()),
+      })
+    )
+    .min(1)
+    .max(10),
+})
+
+export type RoleSuggestion = z.infer<typeof roleSuggestionsSchema>['roles'][number]
 export type Education = z.infer<typeof educationSchema>
 export type Experience = z.infer<typeof experienceSchema>
 export type Project = z.infer<typeof projectSchema>

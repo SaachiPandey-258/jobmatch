@@ -34,6 +34,7 @@ export async function POST(request: Request) {
     user_id: userId,
     ...parsed.data,
     onboarded: true,
+    suggested_roles: [],
     updated_at: new Date().toISOString(),
   })
   if (error) {

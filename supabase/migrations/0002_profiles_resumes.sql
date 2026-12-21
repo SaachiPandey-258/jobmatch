@@ -54,3 +54,6 @@ create policy "own resume files" on storage.objects for all to authenticated
 grant select, insert, update, delete on public.profiles to authenticated;
 grant select, insert, update, delete on public.resumes to authenticated;
 grant select, insert, update, delete on public.desired_roles to authenticated;
+
+alter table public.profiles
+  add column if not exists suggested_roles jsonb not null default '[]';
