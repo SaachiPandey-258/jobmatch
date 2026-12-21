@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "ingest": "tsx scripts/ingest/run.ts"
+    "ingest": "tsx scripts/ingest/run.ts",
+    "embed": "tsx scripts/ingest/embed.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

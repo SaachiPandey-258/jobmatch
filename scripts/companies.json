@@ -2,5 +2,10 @@
   { "name": "CRED", "source": "lever", "token": "cred" },
   { "name": "Meesho", "source": "lever", "token": "meesho" },
   { "name": "Paytm", "source": "lever", "token": "paytm" },
-  { "name": "Razorpay", "source": "greenhouse", "token": "razorpaysoftwareprivatelimited" }
+  { "name": "Razorpay", "source": "greenhouse", "token": "razorpaysoftwareprivatelimited" },
+  { "name": "Sarvam", "source": "ashby", "token": "sarvam" },
+  { "name": "Zeta", "source": "lever", "token": "zeta" },
+  { "name": "MindTickle", "source": "lever", "token": "mindtickle" },
+  { "name": "Druva", "source": "greenhouse", "token": "druva" },
+  { "name": "Atlan", "source": "ashby", "token": "atlan" }
 ]

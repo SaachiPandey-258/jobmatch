@@ -49,6 +49,27 @@ export const roleSuggestionsSchema = z.object({
     .max(10),
 })
 
+
+
+const fitComponent = z.object({
+  score: z.number(),
+  matched: z.array(z.string()),
+  missing: z.array(z.string()),
+  evidence: z.string(),
+})
+
+export const fitSchema = z.object({
+  required_skills: fitComponent,
+  experience_projects: fitComponent,
+  education_eligibility: fitComponent,
+  tools_keywords: fitComponent,
+  seniority_fit: fitComponent,
+  eligibility_flags: z.array(z.string()),
+  jd_keywords: z.array(z.string()),
+  summary: z.string(),
+})
+
+export type FitRaw = z.infer<typeof fitSchema>
 export type RoleSuggestion = z.infer<typeof roleSuggestionsSchema>['roles'][number]
 export type Education = z.infer<typeof educationSchema>
 export type Experience = z.infer<typeof experienceSchema>

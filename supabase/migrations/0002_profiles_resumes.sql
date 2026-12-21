@@ -88,3 +88,33 @@ create policy "signed-in users can read jobs" on public.jobs
 
 grant select on public.jobs to authenticated;
 grant all on public.jobs to service_role;
+
+
+-- Pasted job descriptions belong to one user
+alter table public.jobs
+  add column if not exists user_id uuid references auth.users(id) on delete cascade;
+
+drop policy if exists "signed-in users can read jobs" on public.jobs;
+create policy "read shared and own jobs" on public.jobs
+  for select to authenticated using (user_id is null or user_id = auth.uid());
+create policy "insert own pasted jobs" on public.jobs
+  for insert to authenticated
+  with check (source = 'pasted' and user_id = auth.uid());
+grant insert on public.jobs to authenticated;
+
+create table public.fit_scores (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  job_id uuid not null references public.jobs(id) on delete cascade,
+  profile_hash text not null,
+  jd_hash text not null,
+  score integer not null,
+  result jsonb not null,
+  created_at timestamptz not null default now(),
+  unique (user_id, job_id, profile_hash, jd_hash)
+);
+
+alter table public.fit_scores enable row level security;
+create policy "own fit scores" on public.fit_scores for all
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);
+grant select, insert, update, delete on public.fit_scores to authenticated;

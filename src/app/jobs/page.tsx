@@ -27,6 +27,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
     .from('jobs')
     .select('id, title, company, type, location, work_mode, posted_at', { count: 'exact' })
     .eq('is_active', true)
+    .is('user_id', null)
 
   if (sp.type === 'internship' || sp.type === 'full_time') query = query.eq('type', sp.type)
   if (sp.mode === 'onsite' || sp.mode === 'hybrid' || sp.mode === 'remote') {
