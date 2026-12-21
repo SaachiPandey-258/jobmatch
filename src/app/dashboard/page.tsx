@@ -7,6 +7,14 @@ export default async function DashboardPage() {
   const claims = data?.claims
   if (!claims) redirect('/login')
 
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('onboarded')
+    .eq('user_id', claims.sub)
+    .maybeSingle()
+
+  if (!profile?.onboarded) redirect('/onboarding')
+
   return (
     <main className="mx-auto max-w-3xl p-8">
       <h1 className="text-2xl font-semibold">Dashboard</h1>

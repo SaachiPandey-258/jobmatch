@@ -1,0 +1,56 @@
+create table public.profiles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  full_name text,
+  skills text[] not null default '{}',
+  locations text[] not null default '{}',
+  work_modes text[] not null default '{}',
+  job_types text[] not null default '{}',
+  min_stipend integer,
+  onboarded boolean not null default false,
+  updated_at timestamptz not null default now()
+);
+
+create table public.resumes (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  file_path text not null,
+  file_name text,
+  raw_text text not null,
+  parsed jsonb,
+  hash text not null,
+  created_at timestamptz not null default now(),
+  unique (user_id, hash)
+);
+
+create table public.desired_roles (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  title text not null,
+  source text not null check (source in ('suggested', 'user')),
+  created_at timestamptz not null default now(),
+  unique (user_id, title)
+);
+
+alter table public.profiles enable row level security;
+alter table public.resumes enable row level security;
+alter table public.desired_roles enable row level security;
+
+create policy "own profile" on public.profiles for all
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);
+create policy "own resumes" on public.resumes for all
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);
+create policy "own roles" on public.desired_roles for all
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+insert into storage.buckets (id, name, public)
+values ('resumes', 'resumes', false)
+on conflict (id) do nothing;
+
+create policy "own resume files" on storage.objects for all to authenticated
+  using (bucket_id = 'resumes' and (storage.foldername(name))[1] = auth.uid()::text)
+  with check (bucket_id = 'resumes' and (storage.foldername(name))[1] = auth.uid()::text);
+
+
+grant select, insert, update, delete on public.profiles to authenticated;
+grant select, insert, update, delete on public.resumes to authenticated;
+grant select, insert, update, delete on public.desired_roles to authenticated;
