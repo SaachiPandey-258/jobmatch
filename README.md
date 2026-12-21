@@ -4,6 +4,8 @@ A personal web app that matches India-based jobs and internships to my resume, e
 
 Built by Saachi Pandey as a portfolio project alongside my job and internship search.
 
+**Demo video:** [Watch on Google Drive](https://drive.google.com/file/d/11rWabOhCdP9K3-9v264PyDv80YbmcVYQ/view?usp=sharing)
+
 **Live app:** https://jobmatch-mno2.vercel.app (sign-ups are closed to protect a free API quota, so the screenshots below show the signed-in views)
 
 ## Screenshots
