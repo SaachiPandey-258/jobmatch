@@ -24,16 +24,16 @@ export default function ResumeUpload({ onParsed }: { onParsed: (r: ParsedResume)
   }
 
   return (
-    <div className="space-y-3">
+    <div className="mt-5 space-y-3">
       <input
         type="file"
         accept="application/pdf"
         onChange={handleFile}
         disabled={loading}
-        className="block w-full rounded border p-3 text-sm"
+        className="block w-full rounded-xl border border-dashed border-neutral-300 bg-neutral-50 p-4 text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-neutral-950 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white"
       />
-      {loading && <p className="text-sm text-gray-600">Reading your resume… this takes a few seconds.</p>}
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {loading && <p role="status" className="text-sm text-neutral-600">Reading your resume… this takes a few seconds.</p>}
+      {error && <p role="alert" className="rounded-xl border border-neutral-300 bg-neutral-50 p-3 text-sm text-neutral-700">{error}</p>}
     </div>
   )
 }

@@ -11,14 +11,16 @@ type Header = { name: string; email: string }
 
 export default function RoleResumePage() {
   const { role } = useParams<{ role: string }>()
-  const title = role
+  let title = role
+  try {
+    title = decodeURIComponent(role)
+  } catch {}
   const [result, setResult] = useState<Result | null>(null)
   const [header, setHeader] = useState<Header>({ name: '', email: '' })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
   const generate = useCallback(async () => {
-    console.log('generate clicked', title)
     setLoading(true)
     setError('')
     try {
@@ -39,64 +41,57 @@ export default function RoleResumePage() {
   }, [title])
 
   return (
-    <main className="mx-auto max-w-3xl p-6">
+    <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-8 sm:px-8 sm:py-10">
       <div className="print:hidden">
-        <Link href="/plan" className="text-sm underline">
+        <Link href="/plan" className="text-sm font-medium text-neutral-600 underline underline-offset-4 hover:text-black">
           ← Back to role plan
         </Link>
-        <h1 className="mt-2 text-2xl font-semibold">Resume for {title}</h1>
-        <p className="mt-1 text-sm text-gray-600">
-          Tailored from your profile using skills found across similar tracked job postings. Review it before sending.
-        </p>
-        <button
-          onClick={generate}
-          disabled={loading}
-          className="mt-4 rounded bg-black px-4 py-2 text-sm text-white disabled:opacity-50"
-        >
-          {loading ? 'Generating… (up to a minute)' : result ? 'Regenerate resume' : 'Generate resume'}
-        </button>
-        <button
-          onClick={() => window.print()}
-          disabled={!result}
-          className="ml-2 mt-4 rounded border px-4 py-2 text-sm disabled:opacity-50"
-        >
-          Print / Save PDF
-        </button>
-        {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+        <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">Resume tools</p>
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight">Resume for {title}</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-600">Tailored to skills found in similar tracked job postings. Review the wording before sending.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button onClick={generate} disabled={loading} className="rounded-xl bg-neutral-950 px-4 py-3 text-sm font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-50">
+              {loading ? 'Generating…' : result ? 'Regenerate resume' : 'Generate resume'}
+            </button>
+            <button onClick={() => window.print()} disabled={!result} className="rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm font-semibold disabled:opacity-50">
+              Print / Save PDF
+            </button>
+          </div>
+        </div>
+        {loading && <p role="status" className="mt-4 rounded-xl border border-neutral-200 bg-white p-3 text-sm text-neutral-600">Building your resume from your profile. This can take up to a minute.</p>}
+        {error && <p role="alert" className="mt-4 rounded-xl border border-neutral-300 bg-white p-3 text-sm text-neutral-700">{error}</p>}
       </div>
 
       {result && (
         <>
           <div className="mt-5 grid gap-3 print:hidden sm:grid-cols-2">
-            <label className="text-sm">
+            <label className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
               Name
-              <input
-                value={header.name}
-                onChange={(e) => setHeader((h) => ({ ...h, name: e.target.value }))}
-                className="mt-1 w-full rounded border px-3 py-2"
-              />
+              <input value={header.name} onChange={(e) => setHeader((h) => ({ ...h, name: e.target.value }))} className="mt-1.5 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm font-normal normal-case tracking-normal outline-none focus:border-neutral-950 focus:ring-2 focus:ring-neutral-200" />
             </label>
-            <label className="text-sm">
-              Contact
-              <input
-                value={header.email}
-                onChange={(e) => setHeader((h) => ({ ...h, email: e.target.value }))}
-                className="mt-1 w-full rounded border px-3 py-2"
-              />
+            <label className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+              Contact details
+              <input value={header.email} onChange={(e) => setHeader((h) => ({ ...h, email: e.target.value }))} className="mt-1.5 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm font-normal normal-case tracking-normal outline-none focus:border-neutral-950 focus:ring-2 focus:ring-neutral-200" />
             </label>
           </div>
-          <ResumeView r={result.resume} name={header.name} contact={header.email} />
-          <section className="mt-5 rounded border p-4 text-sm print:hidden">
-            <h2 className="font-medium">Tailoring check</h2>
-            <p className="mt-1 text-gray-600">
+          <div className="mt-5"><ResumeView r={result.resume} name={header.name} contact={header.email} /></div>
+          <section className="mt-5 rounded-2xl border border-neutral-200 bg-white p-4 text-sm print:hidden sm:p-5">
+            <h2 className="font-semibold">Tailoring summary</h2>
+            <p className="mt-1 leading-6 text-neutral-600">
               {result.report.rewritten} lines rewritten; {result.report.kept_original} kept in their original wording.
-              Keyword coverage moved from {result.report.keywords.before}% to {result.report.keywords.after}%.
+              Keyword coverage: {result.report.keywords.before}% before, {result.report.keywords.after}% after.
             </p>
             {result.report.keywords.missing.length > 0 && (
-              <p className="mt-2">Still missing: {result.report.keywords.missing.join(', ')}</p>
+              <p className="mt-2 leading-6"><span className="font-medium">Not found in your profile:</span> {result.report.keywords.missing.join(', ')}</p>
             )}
             {result.report.rejected.length > 0 && (
-              <p className="mt-2 text-gray-600">Some rewrite suggestions failed fact checks and were replaced with the original wording.</p>
+              <details className="mt-3 border-t border-neutral-100 pt-3">
+                <summary className="cursor-pointer font-medium underline decoration-neutral-300 underline-offset-4">{result.report.rejected.length} rewrites reverted after fact checks</summary>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-neutral-600">{result.report.rejected.map((item, index) => <li key={`${item.where}-${index}`}>{item.where}: {item.reason}</li>)}</ul>
+              </details>
             )}
           </section>
         </>

@@ -19,13 +19,14 @@ export default async function PlanPage() {
   ]
 
   return (
-    <main className="mx-auto max-w-3xl p-6">
-      <Link href="/dashboard" className="text-sm underline">
+    <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-8 sm:px-8 sm:py-10">
+      <Link href="/dashboard" className="text-sm font-medium text-neutral-600 underline underline-offset-4 hover:text-black">
         ← Dashboard
       </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Plan for my roles</h1>
-      <p className="mt-1 text-sm text-gray-600">
-        For each role you saved: what similar jobs ask for, what you are missing, and what to do about it.
+      <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">Career planning</p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Plan for your roles</h1>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-600">
+        Choose a saved role to see skills from similar jobs, learning suggestions, and project ideas.
       </p>
       <RolePlan roles={titles} />
     </main>

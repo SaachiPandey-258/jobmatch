@@ -84,17 +84,16 @@ export default function ChatPanel() {
   }
 
   return (
-    <div className="flex h-[75vh] flex-col rounded border">
-      <div className="flex-1 space-y-4 overflow-y-auto p-4">
+    <div className="flex h-[min(76vh,850px)] min-h-[480px] flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
+      <div className="flex-1 space-y-5 overflow-y-auto p-4 sm:p-6">
         {messages.length === 0 && (
-          <div className="space-y-3">
-            <p className="text-sm text-gray-600">
-              Ask me about jobs and internships. I can search, compare them with your profile and suggest roles to
-              add. I never change anything myself.
+          <div className="max-w-2xl rounded-2xl bg-neutral-50 p-5">
+            <p className="text-sm leading-6 text-neutral-700">
+              Ask about jobs and internships. I can search listings, compare them with your profile, and suggest roles to add. You decide what to save.
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="mt-4 grid gap-2 sm:grid-cols-2">
               {STARTERS.map((s) => (
-                <button key={s} onClick={() => send(s)} className="rounded border px-3 py-1 text-sm hover:bg-gray-50">
+                <button key={s} onClick={() => send(s)} className="rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-left text-sm leading-5 transition hover:border-neutral-400 hover:bg-neutral-50">
                   {s}
                 </button>
               ))}
@@ -105,8 +104,8 @@ export default function ChatPanel() {
         {messages.map((m, i) => (
           <div key={i} className={m.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
             <div
-              className={`max-w-[85%] space-y-2 rounded px-3 py-2 text-sm leading-6 ${
-                m.role === 'user' ? 'bg-black text-white' : 'bg-gray-100 text-gray-900'
+              className={`max-w-[88%] space-y-3 rounded-2xl px-4 py-3 text-sm leading-6 sm:max-w-[80%] ${
+                m.role === 'user' ? 'bg-neutral-950 text-white' : 'border border-neutral-200 bg-white text-neutral-900 shadow-sm'
               }`}
             >
               <p className="whitespace-pre-wrap">{m.role === 'user' ? m.content : renderContent(m.content)}</p>
@@ -115,16 +114,16 @@ export default function ChatPanel() {
                 const key = `${i}-${n}`
                 const st = roleState[key]
                 return (
-                  <div key={key} className="rounded border bg-white p-2 text-gray-900">
+                  <div key={key} className="rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-neutral-900">
                     <p className="font-medium">{p.title}</p>
-                    <p className="text-xs text-gray-600">{p.reason}</p>
+                    <p className="mt-1 text-xs leading-5 text-neutral-600">{p.reason}</p>
                     {st === 'added' ? (
-                      <p className="mt-1 text-xs text-green-700">Added to your roles</p>
+                      <p className="mt-1 text-xs text-neutral-600">Added to your roles</p>
                     ) : (
                       <button
                         onClick={() => addRole(key, p)}
                         disabled={st === 'adding'}
-                        className="mt-1 rounded bg-black px-3 py-1 text-xs text-white disabled:opacity-50"
+                        className="mt-2 rounded-lg bg-neutral-950 px-3 py-2 text-xs font-semibold text-white disabled:opacity-50"
                       >
                         {st === 'adding' ? 'Adding…' : 'Add to my roles'}
                       </button>
@@ -137,8 +136,8 @@ export default function ChatPanel() {
           </div>
         ))}
 
-        {busy && <p className="text-sm text-gray-500">Thinking…</p>}
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {busy && <p role="status" className="text-sm text-neutral-500">Thinking…</p>}
+        {error && <p role="alert" className="rounded-xl border border-neutral-300 bg-neutral-50 p-3 text-sm text-neutral-700">{error}</p>}
         <div ref={endRef} />
       </div>
 
@@ -147,16 +146,16 @@ export default function ChatPanel() {
           e.preventDefault()
           send(input)
         }}
-        className="flex gap-2 border-t p-3"
+        className="flex gap-2 border-t border-neutral-200 bg-white p-3 sm:p-4"
       >
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           maxLength={1000}
           placeholder="Ask about jobs, roles or your fit…"
-          className="flex-1 rounded border px-3 py-2 text-sm"
+          className="min-w-0 flex-1 rounded-xl border border-neutral-300 px-3.5 py-3 text-sm outline-none placeholder:text-neutral-400 focus:border-neutral-950 focus:ring-2 focus:ring-neutral-200"
         />
-        <button disabled={busy || !input.trim()} className="rounded bg-black px-4 py-2 text-sm text-white disabled:opacity-50">
+        <button disabled={busy || !input.trim()} className="rounded-xl bg-neutral-950 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
           Send
         </button>
       </form>

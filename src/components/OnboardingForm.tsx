@@ -81,14 +81,15 @@ export default function OnboardingForm({ parsed }: { parsed: ParsedResume }) {
     router.refresh()
   }
 
-  const field = 'w-full rounded border px-3 py-2 text-sm'
-  const card = 'space-y-2 rounded border p-3'
-  const heading = 'text-lg font-semibold'
-  const link = 'text-sm underline'
+  const field = 'w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-3 text-sm outline-none placeholder:text-neutral-400 focus:border-neutral-950 focus:ring-2 focus:ring-neutral-200'
+  const card = 'space-y-3 rounded-xl border border-neutral-200 bg-neutral-50 p-4'
+  const section = 'space-y-4 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5'
+  const heading = 'text-lg font-semibold tracking-tight'
+  const link = 'text-sm font-medium underline underline-offset-4'
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
-      <p className="rounded bg-gray-50 p-3 text-sm text-gray-700">
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <p className="rounded-xl border border-neutral-200 bg-white p-4 text-sm leading-6 text-neutral-700">
         We read your resume. Check each section, fix anything wrong, and add or remove entries.
       </p>
 
@@ -97,7 +98,7 @@ export default function OnboardingForm({ parsed }: { parsed: ParsedResume }) {
         <input required value={name} onChange={(e) => setName(e.target.value)} className={field} />
       </label>
 
-      <section className="space-y-3">
+      <section className={section}>
         <h2 className={heading}>Education</h2>
         {education.map((ed, i) => (
           <div key={i} className={card}>
@@ -160,7 +161,7 @@ export default function OnboardingForm({ parsed }: { parsed: ParsedResume }) {
         </button>
       </section>
 
-      <section className="space-y-3">
+      <section className={section}>
         <h2 className={heading}>Experience</h2>
         {experience.map((ex, i) => (
           <div key={i} className={card}>
@@ -213,7 +214,7 @@ export default function OnboardingForm({ parsed }: { parsed: ParsedResume }) {
         </button>
       </section>
 
-      <section className="space-y-3">
+      <section className={section}>
         <h2 className={heading}>Projects</h2>
         {projects.map((p, i) => (
           <div key={i} className={card}>
@@ -250,19 +251,19 @@ export default function OnboardingForm({ parsed }: { parsed: ParsedResume }) {
         </button>
       </section>
 
-      <label className="block space-y-1">
+      <label className="block space-y-2 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5">
         <span className={heading}>Skills</span>
         <textarea rows={3} value={skills} onChange={(e) => setSkills(e.target.value)} className={field} />
-        <span className="text-xs text-gray-500">Comma separated</span>
+        <span className="text-xs text-neutral-500">Add skills separated by commas.</span>
       </label>
 
-      <label className="block space-y-1">
-        <span className={heading}>Certifications</span>
+      <label className="block space-y-2 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5">
+        <span className={heading}>Certifications <span className="text-sm font-normal text-neutral-500">(optional)</span></span>
         <textarea rows={2} value={certs} onChange={(e) => setCerts(e.target.value)} className={field} />
-        <span className="text-xs text-gray-500">Comma separated</span>
+        <span className="text-xs text-neutral-500">Add certifications separated by commas.</span>
       </label>
 
-      <section className="space-y-4">
+      <section className={section}>
         <h2 className={heading}>What are you looking for?</h2>
 
         <label className="block space-y-1">
@@ -277,13 +278,14 @@ export default function OnboardingForm({ parsed }: { parsed: ParsedResume }) {
 
         <fieldset className="space-y-1">
           <legend className="text-sm font-medium">Work mode</legend>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
             {WORK_MODES.map((m) => (
               <label key={m.value} className="flex items-center gap-2 text-sm">
                 <input
                   type="checkbox"
                   checked={workModes.includes(m.value)}
                   onChange={() => toggle(workModes, m.value, setWorkModes)}
+                  className="size-4 accent-neutral-950"
                 />
                 {m.label}
               </label>
@@ -293,13 +295,14 @@ export default function OnboardingForm({ parsed }: { parsed: ParsedResume }) {
 
         <fieldset className="space-y-1">
           <legend className="text-sm font-medium">Looking for</legend>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
             {JOB_TYPES.map((t) => (
               <label key={t.value} className="flex items-center gap-2 text-sm">
                 <input
                   type="checkbox"
                   checked={jobTypes.includes(t.value)}
                   onChange={() => toggle(jobTypes, t.value, setJobTypes)}
+                  className="size-4 accent-neutral-950"
                 />
                 {t.label}
               </label>
@@ -319,11 +322,11 @@ export default function OnboardingForm({ parsed }: { parsed: ParsedResume }) {
         </label>
       </section>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="rounded-xl border border-neutral-300 bg-white p-3 text-sm text-neutral-700">{error}</p>}
 
       <button
         disabled={saving || jobTypes.length === 0}
-        className="rounded bg-black px-5 py-2 text-white disabled:opacity-50"
+        className="rounded-xl bg-neutral-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-50"
       >
         {saving ? 'Saving…' : 'Save and continue'}
       </button>

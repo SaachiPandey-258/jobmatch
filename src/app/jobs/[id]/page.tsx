@@ -15,41 +15,44 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const canApply = /^https?:\/\//i.test(job.apply_url ?? '')
 
   return (
-    <main className="mx-auto max-w-6xl p-8">
-      <Link href="/jobs" className="text-sm underline">
+    <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-7 sm:px-8 sm:py-9">
+      <Link href="/jobs" className="text-sm font-medium text-neutral-600 underline underline-offset-4 hover:text-black">
         ← Back to search
       </Link>
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-3">
-        <div className="space-y-5 lg:col-span-2">
-          <div>
-            <h1 className="text-2xl font-semibold">{job.title}</h1>
-            <p className="text-gray-700">
-              {job.company}
-              {job.location ? ` · ${job.location}` : ''}
-            </p>
-            <p className="text-sm text-gray-500">
-              {job.type === 'internship' ? 'Internship' : job.type === 'full_time' ? 'Full-time' : 'Other'}
-              {job.work_mode ? ` · ${job.work_mode}` : ''}
-              {!job.is_active ? ' · No longer listed' : ''}
-            </p>
-          </div>
+      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_370px]">
+        <div className="min-w-0 space-y-4">
+          <section className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
+            <div className="flex items-start gap-4">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-neutral-200 bg-neutral-50 text-base font-bold text-neutral-500">
+                {job.company.trim().slice(0, 1).toUpperCase() || 'J'}
+              </span>
+              <div className="min-w-0">
+                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{job.title}</h1>
+                <p className="mt-1 font-medium text-neutral-700">
+                  {job.company}{job.location ? ` · ${job.location}` : ''}
+                </p>
+                <p className="mt-2 text-sm text-neutral-500">
+                  {job.type === 'internship' ? 'Internship' : job.type === 'full_time' ? 'Full-time' : 'Other'}
+                  {job.work_mode ? ` · ${job.work_mode}` : ''}
+                  {!job.is_active ? ' · No longer listed' : ''}
+                </p>
+              </div>
+            </div>
+            {canApply && (
+              <a href={job.apply_url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex rounded-xl bg-neutral-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-neutral-700">
+                Apply on {job.company}&apos;s site <span className="ml-2" aria-hidden="true">↗</span>
+              </a>
+            )}
+          </section>
 
-          {canApply && (
-            <a
-              href={job.apply_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block rounded bg-black px-5 py-2 text-white"
-            >
-              Apply on {job.company}&apos;s site
-            </a>
-          )}
-
-          <div className="whitespace-pre-line text-sm leading-6 text-gray-800">{job.jd_text}</div>
+          <section className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
+            <h2 className="text-lg font-semibold tracking-tight">Full job description</h2>
+            <div className="mt-4 whitespace-pre-line text-sm leading-7 text-neutral-700">{job.jd_text}</div>
+          </section>
         </div>
 
-        <aside className="lg:sticky lg:top-8 lg:self-start">
+        <aside className="lg:sticky lg:top-24 lg:self-start">
           <FitPanel jobId={job.id} />
         </aside>
       </div>

@@ -3,6 +3,9 @@
 
 type Job = { title: string; location: string }
 type Ats = 'greenhouse' | 'lever' | 'ashby'
+type GreenhouseJob = { title?: string; location?: { name?: string } }
+type LeverJob = { text?: string; categories?: { location?: string } }
+type AshbyJob = { title?: string; location?: string }
 
 // Guesses. Boards that don't exist just print "not found".
 const CANDIDATES: Record<Ats, string[]> = {
@@ -23,26 +26,26 @@ const INDIA = /india|bengaluru|bangalore|mumbai|delhi|gurgaon|gurugram|noida|hyd
 const TECH = /engineer|developer|sde|software|security|data scien|machine learning|\bml\b|\bai\b|devops|sre|backend|frontend|full.?stack|analyst|\bqa\b/i
 const INTERN = /\bintern(ship)?s?\b|trainee|apprentice/i
 
-async function getJson(url: string) {
+async function getJson<T>(url: string): Promise<T | null> {
   const res = await fetch(url, { signal: AbortSignal.timeout(15000) })
   if (!res.ok) return null
-  return res.json()
+  return (await res.json()) as T
 }
 
 async function load(ats: Ats, token: string): Promise<Job[] | null> {
   try {
     if (ats === 'greenhouse') {
-      const d = await getJson(`https://boards-api.greenhouse.io/v1/boards/${token}/jobs`)
-      return d?.jobs?.map((j: any) => ({ title: j.title ?? '', location: j.location?.name ?? '' })) ?? null
+      const d = await getJson<{ jobs?: GreenhouseJob[] }>(`https://boards-api.greenhouse.io/v1/boards/${token}/jobs`)
+      return d?.jobs?.map((j) => ({ title: j.title ?? '', location: j.location?.name ?? '' })) ?? null
     }
     if (ats === 'lever') {
-      const d = await getJson(`https://api.lever.co/v0/postings/${token}?mode=json`)
+      const d = await getJson<LeverJob[]>(`https://api.lever.co/v0/postings/${token}?mode=json`)
       return Array.isArray(d)
-        ? d.map((j: any) => ({ title: j.text ?? '', location: j.categories?.location ?? '' }))
+        ? d.map((j) => ({ title: j.text ?? '', location: j.categories?.location ?? '' }))
         : null
     }
-    const d = await getJson(`https://api.ashbyhq.com/posting-api/job-board/${token}`)
-    return d?.jobs?.map((j: any) => ({ title: j.title ?? '', location: j.location ?? '' })) ?? null
+    const d = await getJson<{ jobs?: AshbyJob[] }>(`https://api.ashbyhq.com/posting-api/job-board/${token}`)
+    return d?.jobs?.map((j) => ({ title: j.title ?? '', location: j.location ?? '' })) ?? null
   } catch {
     return null
   }
