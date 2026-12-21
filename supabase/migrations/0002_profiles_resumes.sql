@@ -57,3 +57,34 @@ grant select, insert, update, delete on public.desired_roles to authenticated;
 
 alter table public.profiles
   add column if not exists suggested_roles jsonb not null default '[]';
+
+
+create table public.jobs (
+  id uuid primary key default gen_random_uuid(),
+  source text not null,
+  external_id text not null,
+  company text not null,
+  title text not null,
+  type text not null check (type in ('internship', 'full_time', 'other')),
+  location text,
+  work_mode text check (work_mode in ('onsite', 'hybrid', 'remote')),
+  stipend_min integer,
+  stipend_max integer,
+  jd_text text not null,
+  apply_url text not null,
+  deadline date,
+  posted_at timestamptz,
+  skills text[] not null default '{}',
+  is_active boolean not null default true,
+  fetched_at timestamptz not null default now(),
+  unique (source, external_id)
+);
+
+create index jobs_type_active_idx on public.jobs (type, is_active);
+
+alter table public.jobs enable row level security;
+create policy "signed-in users can read jobs" on public.jobs
+  for select to authenticated using (true);
+
+grant select on public.jobs to authenticated;
+grant all on public.jobs to service_role;

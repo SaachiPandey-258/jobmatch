@@ -25,6 +25,7 @@ export default async function DashboardPage() {
       </form>
             <a href="/onboarding" className="ml-3 text-sm underline">Edit profile</a>
       <RoleSuggestions />
+            <a href="/jobs" className="ml-3 text-sm underline">Browse jobs</a>
     </main>
   )
 }

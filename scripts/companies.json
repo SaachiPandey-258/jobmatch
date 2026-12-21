@@ -1,0 +1,6 @@
+[
+  { "name": "CRED", "source": "lever", "token": "cred" },
+  { "name": "Meesho", "source": "lever", "token": "meesho" },
+  { "name": "Paytm", "source": "lever", "token": "paytm" },
+  { "name": "Razorpay", "source": "greenhouse", "token": "razorpaysoftwareprivatelimited" }
+]
