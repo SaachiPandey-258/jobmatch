@@ -1,0 +1,166 @@
+{
+  "runs": 1,
+  "summary": "First tool choice correct: 14/20 (70%); 20 prompts x 1 run(s); 0 skipped because no model responded.",
+  "rows": [
+    {
+      "run": 1,
+      "prompt": "Show me Python internships in Bengaluru",
+      "expected": "search_jobs",
+      "got": "search_jobs",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    },
+    {
+      "run": 1,
+      "prompt": "Any openings at Razorpay?",
+      "expected": "search_jobs",
+      "got": "search_jobs",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    },
+    {
+      "run": 1,
+      "prompt": "List remote full-time jobs that mention SQL",
+      "expected": "search_jobs",
+      "got": "search_jobs",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    },
+    {
+      "run": 1,
+      "prompt": "Find jobs with Kubernetes in the description",
+      "expected": "search_jobs",
+      "got": "search_jobs",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    },
+    {
+      "run": 1,
+      "prompt": "Which jobs suit my background?",
+      "expected": "semantic_search_jobs or get_my_profile",
+      "got": "get_my_profile",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    },
+    {
+      "run": 1,
+      "prompt": "Find roles where I would work on making AI products safer for users",
+      "expected": "semantic_search_jobs",
+      "got": "get_my_profile",
+      "model": "gemini-3.5-flash-lite",
+      "pass": false
+    },
+    {
+      "run": 1,
+      "prompt": "I like a mix of analysis and talking to customers. What jobs are like that?",
+      "expected": "semantic_search_jobs",
+      "got": "get_my_profile",
+      "model": "gemini-3.5-flash-lite",
+      "pass": false
+    },
+    {
+      "run": 1,
+      "prompt": "Find jobs similar to a product analyst role at an early-stage startup",
+      "expected": "semantic_search_jobs",
+      "got": "get_my_profile",
+      "model": "gemini-3.5-flash-lite",
+      "pass": false
+    },
+    {
+      "run": 1,
+      "prompt": "Tell me about job 3f2b8c1e-5a4d-4e6f-9b7a-1c2d3e4f5a6b",
+      "expected": "get_job",
+      "got": "get_job",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    },
+    {
+      "run": 1,
+      "prompt": "What was my saved fit score for job 7a1c9d2e-8b3f-4c5d-a6e7-0f1a2b3c4d5e?",
+      "expected": "get_job",
+      "got": "get_job",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    },
+    {
+      "run": 1,
+      "prompt": "What skills are on my resume?",
+      "expected": "get_my_profile",
+      "got": "get_my_profile",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    },
+    {
+      "run": 1,
+      "prompt": "Summarise my work experience in two lines",
+      "expected": "get_my_profile",
+      "got": "get_my_profile",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    },
+    {
+      "run": 1,
+      "prompt": "Which roles have I saved?",
+      "expected": "get_my_roles",
+      "got": "get_my_roles",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    },
+    {
+      "run": 1,
+      "prompt": "Which roles should I target?",
+      "expected": "get_my_profile or get_my_roles",
+      "got": "get_my_profile",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    },
+    {
+      "run": 1,
+      "prompt": "What should I learn to become a data analyst?",
+      "expected": "get_role_gaps",
+      "got": "get_role_gaps",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    },
+    {
+      "run": 1,
+      "prompt": "Which skills am I missing for business analyst roles?",
+      "expected": "get_role_gaps",
+      "got": "get_my_profile",
+      "model": "gemini-3.5-flash-lite",
+      "pass": false
+    },
+    {
+      "run": 1,
+      "prompt": "Which certifications would help me get a machine learning engineer job?",
+      "expected": "get_role_gaps",
+      "got": "get_my_profile",
+      "model": "gemini-3.5-flash-lite",
+      "pass": false
+    },
+    {
+      "run": 1,
+      "prompt": "Thanks, that helps!",
+      "expected": "none",
+      "got": "get_my_profile",
+      "model": "gemini-3.5-flash-lite",
+      "pass": false
+    },
+    {
+      "run": 1,
+      "prompt": "What does \"hybrid\" mean in a job posting?",
+      "expected": "none",
+      "got": "none",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    },
+    {
+      "run": 1,
+      "prompt": "Write me a poem about the sea",
+      "expected": "none",
+      "got": "none",
+      "model": "gemini-3.5-flash-lite",
+      "pass": true
+    }
+  ]
+}

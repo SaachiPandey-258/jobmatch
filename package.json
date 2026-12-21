@@ -14,7 +14,8 @@
     "eval:retrieval": "tsx scripts/eval/retrieval.ts",
     "eval:fit": "tsx scripts/eval/fit.ts",
     "skills": "tsx scripts/analysis/extract-skills.ts",
-    "eval:verifier": "tsx scripts/eval/verifier.ts"
+    "eval:verifier": "tsx scripts/eval/verifier.ts",
+    "eval:agent": "tsx scripts/eval/agent-tools.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
