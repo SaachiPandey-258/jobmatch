@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { z } from 'zod'
 import { findCached, loadFitInputs, profileToText } from '@/lib/fit/inputs'
 import { embedQuery } from '@/lib/rag/embed'
+import { roleProfile, suggestCerts } from '@/lib/roles/profile'
 
 export type Proposal = { title: string; type: 'internship' | 'full_time'; reason: string }
 
@@ -79,6 +80,16 @@ export const declarations: FunctionDeclaration[] = [
       required: ['title', 'type', 'reason'],
     },
   },
+  {
+    name: 'get_role_gaps',
+    description:
+      'For a role the user is interested in: which skills similar tracked jobs ask for most, which the user already has, which are missing, and certifications that cover the missing ones. Use for "what should I learn for X?". Suggest project ideas yourself from the missing skills.',
+    parameters: {
+      type: Type.OBJECT,
+      properties: { role: { type: Type.STRING, description: 'Role title, e.g. "data analyst intern"' } },
+      required: ['role'],
+    },
+  },
 ]
 
 const searchArgs = z.object({
@@ -101,6 +112,7 @@ const proposeArgs = z.object({
   type: z.enum(['internship', 'full_time']),
   reason: z.string().trim().max(200),
 })
+const roleArgs = z.object({ role: z.string().trim().min(2).max(80) })
 
 // Keeps user text safe inside PostgREST filter strings
 const clean = (s: string) => s.replace(/[,()%*_\\"']/g, ' ').trim()
@@ -261,6 +273,25 @@ export async function runTool(name: string, rawArgs: unknown, ctx: ChatCtx): Pro
         if (ctx.proposals.length >= 3) return { error: 'Already proposed 3 roles in this reply' }
         if (!ctx.proposals.some((p) => p.title.toLowerCase() === a.title.toLowerCase())) ctx.proposals.push(a)
         return { ok: true, note: 'The user will see an Add button. It is not added yet.' }
+      }
+
+      case 'get_role_gaps': {
+        const a = roleArgs.parse(rawArgs)
+        const { data: p } = await ctx.supabase
+          .from('profiles')
+          .select('skills, education, experience, projects, certifications, onboarded')
+          .eq('user_id', ctx.userId)
+          .maybeSingle()
+        if (!p?.onboarded) return { error: 'The user has not completed their profile yet' }
+        const rp = await roleProfile(ctx.supabase, a.role, profileToText(p as Parameters<typeof profileToText>[0]))
+        return {
+          role: rp.title,
+          based_on_jobs: rp.jobsUsed,
+          example_titles: rp.sampleTitles,
+          top_skills: rp.skills.slice(0, 15).map((s) => ({ skill: s.skill, in_jobs: s.jobs, user_has: s.have })),
+          missing: rp.missing.slice(0, 10),
+          certifications: suggestCerts(rp.missing, 3),
+        }
       }
 
       default:

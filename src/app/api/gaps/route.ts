@@ -3,16 +3,9 @@ import { createClient } from '@/lib/supabase/server'
 import { profileToText } from '@/lib/fit/inputs'
 import { atsCoverage } from '@/lib/fit/score'
 import { FAMILY_IDS } from '@/lib/gaps/families'
-const SYNONYMS: [RegExp, string][] = [
-  [/\bml\b|scikit|sklearn|xgboost|tensorflow|pytorch|keras|random forest|neural network/i, 'machine learning'],
-  [/pgvector|supabase|postgres/i, 'postgresql'],
-  [/\brag\b|gemini|openai|langchain|\bllms?\b|large language/i, 'llm'],
-]
+import { expand } from '@/lib/gaps/expand'
 
-function expand(text: string) {
-  const extra = SYNONYMS.filter(([re]) => re.test(text)).map(([, s]) => s)
-  return extra.length ? `${text}\nAlso evidenced: ${extra.join(', ')}` : text
-}
+
 export async function GET(request: Request) {
   const supabase = await createClient()
   const { data } = await supabase.auth.getClaims()
